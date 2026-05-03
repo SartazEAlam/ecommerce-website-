@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* 1. Professional Design System using Tailwind v4 */
+@theme {
+  --color-brand-primary: #000000; /* Classic high-end black */
+  --color-brand-accent: #2563eb;  /* Professional Trust Blue */
+  
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Inter", sans-serif;
+  
+  --animate-fade-in: fade-in 0.4s ease-out;
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+/* 2. Dark mode variant for Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 3. Global Typography & Base Styles */
+@layer base {
+  /* Importing high-end professional fonts */
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply font-body bg-white text-gray-900;
+    font-feature-settings: "cv02", "cv03", "cv04", "ss01"; /* Enable Inter's advanced UI features */
+    margin: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+
+  .dark body {
+    @apply bg-[#0a0a0a] text-gray-100;
+  }
+
+  /* Sophisticated thin scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-200 dark:bg-gray-800 rounded-full hover:bg-gray-400 dark:hover:bg-gray-700 transition-colors;
+  }
+}
+
+/* 4. Global Smooth Entrance */
+#root {
+  animation: var(--animate-fade-in);
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
